@@ -1,0 +1,50 @@
+name: truly_narcolepsy
+description: "Narcolepsy Helper's watch (2026-11-16): a foreground service that times how long the phone has been unlocked and, after the set minutes, draws a moving dot over every app to tap 5 times in 30 seconds; missed, the phone is locked (device admin, force-lock only). NarcolepsyPage is the whole screen. On an iPhone (iOS 16+), Screen Time instead: the use of the chosen apps is counted and every app covered until the dot is tapped in the app. An app opts in by depending on it (FOREGROUND_SERVICE_SPECIAL_USE, SYSTEM_ALERT_WINDOW, RECEIVE_BOOT_COMPLETED, POST_NOTIFICATIONS and the device-admin receiver are declared here)."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The look: TrulyFoldCard, TrulyStatusTile, NotificationBar, the house
+  # dialogs.
+  truly_ui:
+    path: ../truly_ui
+  # "Display over other apps" and Notifications: checked, asked for and
+  # their Android settings opened by the one Permissions library.
+  truly_permissions:
+    path: ../truly_permissions
+  # The loud alarm when a check is missed, if chosen (2026-11-16): the
+  # one LoudRing, on the alarm stream at the top, put back after.
+  truly_ringtones:
+    path: ../truly_ringtones
+  # Drawing over other apps (2026-11-17, shared with Truly Pocket Dial
+  # Protector): the window settings, the tap watcher for the idle time and
+  # the black screen's way back (two taps or a swipe up). SYSTEM_ALERT_WINDOW
+  # is declared there.
+  truly_overlay:
+    path: ../truly_overlay
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # The Android side: NarcolepsyService, the check's overlay, the
+  # device-admin lock and the boot receiver (android/,
+  # TrulyNarcolepsyPlugin.kt).
+  # The iPhone side (2026-11-16): Screen Time (ios/, TrulyNarcolepsyPlugin
+  # .swift and NarcolepsyShared.swift, which the app's three extensions
+  # also compile), iOS 16 or later.
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_narcolepsy
+        pluginClass: TrulyNarcolepsyPlugin
+      ios:
+        pluginClass: TrulyNarcolepsyPlugin

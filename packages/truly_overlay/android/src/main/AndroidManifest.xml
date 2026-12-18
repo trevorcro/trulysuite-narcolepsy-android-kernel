@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawing over other apps (OverlayWindows, TapWatch, WakeGesture; the
+     user asked, 2026-11-17: share code between Truly Awake and Truly Pocket
+     Dial Protector). The one permission: "Display over other apps", which
+     the user turns on in Android's settings. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+</manifest>

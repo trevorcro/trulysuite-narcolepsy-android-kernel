@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Narcolepsy Helper's watch (TrulyNarcolepsyPlugin.kt; the user asked,
+     2026-11-16: "if the phone has not been locked in a user-specified
+     amount of time ... a modal window pops up with a slowly moving dot that
+     they must click; if they fail to click it five times in 30 seconds then
+     their phone gets locked"). An app opts in by depending on this package.
+
+     GOOGLE PLAY: FOREGROUND_SERVICE_SPECIAL_USE needs the foreground
+     service declaration (the subtype below says what it is for);
+     SYSTEM_ALERT_WINDOW is reviewed (the dot, and the black screen after a
+     missed check). No device admin since 2026-11-17. No internet, nothing
+     leaves the phone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- NarcolepsyService: the watch, kept running while it is on. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Its ongoing "Truly Awake is waiting" notification (13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The check (NarcolepsyCheck.kt), drawn over whatever app is open:
+         SYSTEM_ALERT_WINDOW comes with truly_overlay (2026-11-17). -->
+    <!-- The watch back on after the phone restarts, if it was on. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The loud alarm when a check is missed, if the user chose it
+         (2026-11-16; truly_ringtones' LoudRing): it vibrates, keeps the
+         phone awake while it rings, and raises the alarm volume. All
+         normal permissions, nothing asked. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <application>
+        <service
+            android:name="com.trulysuite.truly_narcolepsy.NarcolepsyService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Watches how long the phone has been in use without being locked, to check the user is awake. After the time the user set, it shows a dot to tap over the open app; if it is not tapped, the screen goes black until the user wakes it and taps the dot, so a sleeping user cannot press anything by accident." />
+        </service>
+
+        <!-- No device admin since 2026-11-17 (the user: "Remove locking the
+             phone, use black screen"). An admin turned on by an older
+             version is dropped by Android when this update removes its
+             receiver. -->
+
+        <!-- The loud alarm's Stop, from its notification (not exported:
+             only this app's own notification sends it). -->
+        <receiver
+            android:name="com.trulysuite.truly_narcolepsy.NarcolepsyAlarmStopReceiver"
+            android:exported="false" />
+
+        <!-- The watch started again after a restart or an update, if on. -->
+        <receiver
+            android:name="com.trulysuite.truly_narcolepsy.NarcolepsyBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

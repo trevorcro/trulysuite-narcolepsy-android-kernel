@@ -1,0 +1,46 @@
+name: truly_suite_narcolepsy
+description: "Narcolepsy Helper: checks you are awake when your phone has stayed unlocked a while, and locks it if the dot is not tapped."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything Narcolepsy Helper is (the user asked, 2026-11-16): the watch
+  # service, the dot over other apps, the lock and NarcolepsyPage; its
+  # permissions come with it.
+  truly_narcolepsy:
+    path: ../packages/truly_narcolepsy
+  truly_ui:
+    path: ../packages/truly_ui
+  # The Permissions card in settings (the user asked, 2026-10-27).
+  truly_permissions:
+    path: ../packages/truly_permissions
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # The App Store's screens (tool/store_screens_test.dart, 2026-12-15).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+
+# The Truly Suite icon: drawn by branding/truly-suite-icons/make_icons.js
+# into assets/icon; then run `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,24 @@
+name: truly_overlay
+description: "Drawing over other apps, the parts shared by Truly Awake and Truly Pocket Dial Protector (the user asked, 2026-11-17: share code): the overlay window's settings (OverlayWindows), the 1-pixel tap watcher that learns only THAT the screen was touched (TapWatch), and the two ways back from a covering screen, two taps or a swipe up from the bottom (WakeGesture). Declares SYSTEM_ALERT_WINDOW, its only permission."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # Kotlin only (android/): used by other packages' Kotlin
+  # (implementation(project(":truly_overlay"))); no Dart API.
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_overlay
+        pluginClass: TrulyOverlayPlugin
