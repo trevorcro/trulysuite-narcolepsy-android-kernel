@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
 import android.provider.Settings
+import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
 
 /**
@@ -57,4 +59,33 @@ object OverlayWindows {
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT,
         ).apply { this.title = title }
+
+    /**
+     * A window of 1 pixel in the corner, see-through and never focused, for
+     * what Android tells any window on the screen (TapWatch,
+     * FullScreenWatch). [flags] are added to it.
+     */
+    fun pixel(title: String, flags: Int): WindowManager.LayoutParams =
+        WindowManager.LayoutParams(
+            1, 1, type,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                flags,
+            PixelFormat.TRANSLUCENT,
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            x = 0
+            y = 0
+            this.title = title
+        }
+
+    /**
+     * What [pixel] shows. One almost see-through pixel drawn (1% black): a
+     * window that draws nothing at all may be taken as not shown, and be
+     * told nothing (taps stopped being noticed, 2026-11-18, once Pocket no
+     * longer kept another window over other apps).
+     */
+    fun pixelView(context: Context): View =
+        View(context).apply { setBackgroundColor(0x03000000) }
 }

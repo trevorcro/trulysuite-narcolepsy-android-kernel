@@ -2,10 +2,8 @@ package com.trulysuite.truly_overlay
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.PixelFormat
 import android.os.SystemClock
 import android.util.Log
-import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
@@ -55,25 +53,11 @@ class TapWatch(
     fun start(): Boolean {
         if (view != null) return true
         if (!OverlayWindows.allowed(context)) return false
-        val params = WindowManager.LayoutParams(
-            1, 1, OverlayWindows.type,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT,
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            x = 0
-            y = 0
-            title = "Truly taps"
-        }
-        val v = View(context).apply {
-            // One almost see-through pixel drawn (1% black): a window that
-            // draws nothing at all may be taken as not shown, and get no
-            // touches (taps stopped being noticed, 2026-11-18, once Pocket
-            // no longer kept another window over other apps).
-            setBackgroundColor(0x03000000)
+        val params = OverlayWindows.pixel(
+            "Truly taps",
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+        )
+        val v = OverlayWindows.pixelView(context).apply {
             setOnTouchListener { _, event ->
                 // ACTION_OUTSIDE: a touch anywhere else; a touch on the pixel
                 // itself counts too.
